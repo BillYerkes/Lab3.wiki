@@ -51,3 +51,4 @@ There are no configurations used in this lab
 # Limitations
 
 # References
+1. [Angular 7 - User Registration and Login Example & Tutorial](https://jasonwatmore.com/post/2018/10/29/angular-7-user-registration-and-login-example-tutorial)
