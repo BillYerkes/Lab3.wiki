@@ -185,11 +185,67 @@ export class AppComponent {
 ```
 
 ### authentication.service.ts
+The following code allows components to handle user logins and logoffs with the fake back-end database.
 ```typescript
+import { Injectable } from '@angular/core';
+import { HttpClient } from '@angular/common/http';
+import { BehaviorSubject, Observable } from 'rxjs';
+import { map } from 'rxjs/operators';
+
+@Injectable({ providedIn: 'root' })
+export class AuthenticationService {
+    private currentUserSubject: BehaviorSubject<any>;
+    public currentUser: Observable<any>;
+
+    constructor(private http: HttpClient) {
+        this.currentUserSubject = new BehaviorSubject<any>(JSON.parse(localStorage.getItem('currentUser')));
+        this.currentUser = this.currentUserSubject.asObservable();
+    }
+
+    public get currentUserValue() {
+        return this.currentUserSubject.value;
+    }
+
+    login(username, password) {
+        return this.http.post<any>(`${config.apiUrl}/users/authenticate`, { username, password })
+            .pipe(map(user => {
+                // store user details and jwt token in local storage to keep user logged in between page refreshes
+                localStorage.setItem('currentUser', JSON.stringify(user));
+                this.currentUserSubject.next(user);
+                return user;
+            }));
+    }
+
+    logout() {
+        // remove user from local storage and set current user to null
+        localStorage.removeItem('currentUser');
+        this.currentUserSubject.next(null);
+    }
+}
 ```
 
 ### user.service.ts
+The following code allows components to add, remove and retrieve users.
 ```typescript
+import { Injectable } from '@angular/core';
+import { HttpClient } from '@angular/common/http';
+
+@Injectable({ providedIn: 'root' })
+export class UserService {
+    constructor(private http: HttpClient) { }
+
+    getAll() {
+        return this.http.get<any[]>(`${config.apiUrl}/users`);
+    }
+
+    register(user) {
+        return this.http.post(`${config.apiUrl}/users/register`, user);
+    }
+
+    delete(id) {
+        return this.http.delete(`${config.apiUrl}/users/${id}`);
+    }
+}
 ```
 
 ### auth.guard.ts
