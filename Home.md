@@ -136,13 +136,77 @@ export const appRoutingModule = RouterModule.forRoot(routes);
 ```
 
 ### app.component.html
+The following code displays the navigation bar at the top of the application as well as the shared area of the application.
+
+```html
+<!-- nav -->
+<nav class="navbar navbar-expand navbar-dark bg-dark" *ngIf="currentUser">
+    <div class="navbar-nav">
+        <a class="nav-item nav-link" routerLink="/">Home</a>
+        <a class="nav-item nav-link" (click)="logout()">Logout</a>
+    </div>
+</nav>
+
+<!-- main content container -->
+<div class="container">
+    <div class="row pt-4">
+        <div class="col-sm-8 offset-sm-2">
+            <router-outlet></router-outlet>
+        </div>
+    </div>
+</div>
+```
+
 ### app.component.ts
+This file handles the routing of a user between the home page and login.
+
+```typescript
+import { Component } from '@angular/core';
+import { Router } from '@angular/router';
+
+import { AuthenticationService } from './_services';
+
+@Component({ selector: 'app', templateUrl: 'app.component.html' })
+export class AppComponent {
+    currentUser: any;
+
+    constructor(
+        private router: Router,
+        private authenticationService: AuthenticationService
+    ) {
+        this.authenticationService.currentUser.subscribe(x => this.currentUser = x);
+    }
+
+    logout() {
+        this.authenticationService.logout();
+        this.router.navigate(['/login']);
+    }
+}
+```
+
 ### authentication.service.ts
+```typescript
+```
+
 ### user.service.ts
+```typescript
+```
+
 ### auth.guard.ts
+```typescript
+```
+
 ### fake-backend.ts
+```typescript
+```
+
 ### jwt.interceptor.ts
+```typescript
+```
+
 ### error.interceptor.ts
+```typescript
+```
 
 ## Login Page
 This component was adapted from [Angular 7 - User Registration and Login Example & Tutorial](https://jasonwatmore.com/post/2018/10/29/angular-7-user-registration-and-login-example-tutorial).
