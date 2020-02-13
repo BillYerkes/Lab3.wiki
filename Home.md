@@ -42,14 +42,99 @@ This lab is divided into two parts. The first part involves the creation of logi
 
 # Steps
 ## App Files
+The following files in this section control the functionality of the application by routing and controlling all the component and interactions between each file.
 
 ### Index.html
-This is the entry point HTML file. The app component is injected where the line <app> occurs.
+This is the entry point HTML file. The app component is injected where the line <app> occurs. This is also the point where the required files from external sources are downloaded.
+
+```html
+<!DOCTYPE html>
+<html>
+<head>
+    <base href="/" />
+    <title>Nutrition App</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <!-- bootstrap css -->
+    <link href="//cdnjs.cloudflare.com/ajax/libs/twitter-bootstrap/4.3.1/css/bootstrap.min.css" rel="stylesheet" />
+    <!-- Text-to-Speech js file -->
+    <script src="https://code.responsivevoice.org/responsivevoice.js?key=4VtmQIHH"></script>
+    <!-- JQuery js file -->
+    <script src="https://code.jquery.com/jquery-2.1.4.min.js"></script>
+</head>
+<body>
+    <app>Loading...</app>
+</body>
+</html>
+```
 
 ### app.module.ts
 This file is responsible for routing/controlling all of the different components, libraries and other files together into a functional application.
 
+```typescript
+import { NgModule } from '@angular/core';
+import { BrowserModule } from '@angular/platform-browser';
+import { ReactiveFormsModule } from '@angular/forms';
+import { HttpClientModule, HTTP_INTERCEPTORS } from '@angular/common/http';
+
+// used to create fake backend
+import { fakeBackendProvider } from './_helpers';
+
+import { appRoutingModule } from './app.routing';
+import { JwtInterceptor, ErrorInterceptor } from './_helpers';
+import { AppComponent } from './app.component';
+import { HomeComponent } from './home';
+import { LoginComponent } from './login';
+import { RegisterComponent } from './register';
+
+@NgModule({
+    imports: [
+        BrowserModule,
+        ReactiveFormsModule,
+        HttpClientModule,
+        appRoutingModule
+    ],
+    declarations: [
+        AppComponent,
+        HomeComponent,
+        LoginComponent,
+        RegisterComponent
+    ],
+    providers: [
+        { provide: HTTP_INTERCEPTORS, useClass: JwtInterceptor, multi: true },
+        { provide: HTTP_INTERCEPTORS, useClass: ErrorInterceptor, multi: true },
+
+        // provider used to create fake backend
+        fakeBackendProvider
+    ],
+    bootstrap: [AppComponent]
+})
+export class AppModule { };
+```
+
 ### app.routing.ts
+This file holds the routing procedures for routing between each component.
+
+```typescript
+import { Routes, RouterModule } from '@angular/router';
+
+import { HomeComponent } from './home';
+import { LoginComponent } from './login';
+import { RegisterComponent } from './register';
+import { AuthGuard } from './_helpers';
+
+const routes: Routes = [
+    { path: '', component: HomeComponent, canActivate: [AuthGuard] },
+    { path: 'login', component: LoginComponent },
+    { path: 'register', component: RegisterComponent },
+
+    // otherwise redirect to home
+    { path: '**', redirectTo: '' }
+];
+
+export const appRoutingModule = RouterModule.forRoot(routes);
+```
+
 ### app.component.html
 ### app.component.ts
 ### authentication.service.ts
@@ -76,9 +161,12 @@ This component was adapted from [Angular 7 - User Registration and Login Example
 ### register.component.ts
 
 ## Main Page
+This page was developed from the APIs api.nutritionix.com and responsivevoice.org. This page provides a means of entering a food item name into a text field and searching the database to see the amount of calories in a serving and the weight of the serving. The name of the food item is also said through a TTS API.
 
+The following is the initial main page.
 ![Main Page](https://github.com/BillYerkes/Lab3/blob/master/Documentation/Main%20Page.png)
 
+The following is the main page with nutritional info of a food item displayed.
 ![Nutritional Info](https://github.com/BillYerkes/Lab3/blob/master/Documentation/Nutritional%20Info.png)
 
 # Youtube Video
@@ -93,3 +181,5 @@ There are no configurations used in this lab
 
 # References
 1. [Angular 7 - User Registration and Login Example & Tutorial](https://jasonwatmore.com/post/2018/10/29/angular-7-user-registration-and-login-example-tutorial)
+2. [Nutritionix API](https://developer.nutritionix.com/)
+3. [Responsive Voice API](https://responsivevoice.org/api/)
