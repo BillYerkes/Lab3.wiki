@@ -163,6 +163,68 @@ This component was adapted from [Angular 7 - User Registration and Login Example
 ## Main Page
 This page was developed from the APIs api.nutritionix.com and responsivevoice.org. This page provides a means of entering a food item name into a text field and searching the database to see the amount of calories in a serving and the weight of the serving. The name of the food item is also said through a TTS API.
 
+The following code creates the basic web form.
+```html
+<p>Please enter the name of a food item to retrieve the amount of calories contained in a serving and its weight:</p>
+<form [formGroup]="foodForm" (ngSubmit)="onSubmit()">
+    <div class="form-group">
+        <label for="FoodItem">Food Item</label>
+        <input type="text" id="FoodItem" formControlName="FoodItem" class="form-control">
+    </div>
+    <div class="form-group">
+        <button onclick="responsiveVoice.speak($('#FoodItem').val());" class="btn btn-primary">
+            Search
+        </button>
+    </div>
+</form>
+```
+
+The following displays the nutritional info when it is received.
+```html
+<div *ngIf="item">
+    <p>Food: {{item.name}}</p>
+    <p>Calories per serving: {{item.calories}}</p>
+    <p>Weight per serving in grams: {{item.weight}}</p>
+</div>
+```
+
+The following code initializes the web form to get user input and the onSubmit function to handle when a user wants to search for a food item.
+```typescript
+import { Component, OnInit } from '@angular/core';
+import { HttpClient } from '@angular/common/http';
+import { FormBuilder, FormGroup, Validators } from '@angular/forms';
+
+@Component({ templateUrl: 'home.component.html' })
+export class HomeComponent implements OnInit {
+    foodForm: FormGroup;
+    item;
+
+    constructor(
+        private http: HttpClient,
+        private formBuilder: FormBuilder
+    ) { }
+    
+    ngOnInit() {
+        this.foodForm = this.formBuilder.group({
+            FoodItem: ['', Validators.required]
+        });
+    }
+
+    onSubmit() {
+        const base = 'https://api.nutritionix.com/v1_1/search/';
+        const food = this.foodForm.controls.FoodItem.value + '?results=0:1&fields=*';
+        const appID = '&appId=45876827';
+        const apiKey = '&appKey=5e64cf8b4630c5929e1c40949be9290e';
+        this.http.get(base + food + appID + apiKey)
+            .subscribe((data: any) => this.item = {
+                name: data.hits[0].fields.item_name,
+                calories:  data.hits[0].fields.nf_calories,
+                weight: data.hits[0].fields.nf_serving_weight_grams
+            });
+    }
+}
+```
+
 The following is the initial main page.
 ![Main Page](https://github.com/BillYerkes/Lab3/blob/master/Documentation/Main%20Page.png)
 
