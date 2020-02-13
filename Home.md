@@ -43,7 +43,7 @@ This lab is divided into two parts. The first part involves the creation of logi
 # Steps
 
 # Youtube Video
-[![Video Demonstration](https://img.youtube.com/vi/##########/0.jpg)](https://www.youtube.com/watch?v=##########)
+[![Video Demonstration](https://img.youtube.com/vi/IN5SoHabG7M/0.jpg)](https://www.youtube.com/watch?v=IN5SoHabG7M)
 
 # Configuration
 There are no configurations used in this lab
