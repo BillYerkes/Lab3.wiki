@@ -41,21 +41,43 @@ This lab is divided into two parts. The first part involves the creation of logi
 * Returns the amount of calories per serving and weight of a serving for the food item
 
 # Steps
+## App Files
+
+### Index.html
+This is the entry point HTML file. The app component is injected where the line <app> occurs.
+
+### app.module.ts
+This file is responsible for routing/controlling all of the different components, libraries and other files together into a functional application.
+
+### app.routing.ts
+### app.component.html
+### app.component.ts
+### authentication.service.ts
+### user.service.ts
+### auth.guard.ts
+### fake-backend.ts
+### jwt.interceptor.ts
+### error.interceptor.ts
+
 ## Login Page
 This component was adapted from [Angular 7 - User Registration and Login Example & Tutorial](https://jasonwatmore.com/post/2018/10/29/angular-7-user-registration-and-login-example-tutorial).
 
 ![Login Page](https://github.com/BillYerkes/Lab3/blob/master/Documentation/Login%20Page.png)
+
+### login.component.html
+### login.component.ts
 
 ## Registration Page
 This component was adapted from [Angular 7 - User Registration and Login Example & Tutorial](https://jasonwatmore.com/post/2018/10/29/angular-7-user-registration-and-login-example-tutorial).
 
 ![Registration Page](https://github.com/BillYerkes/Lab3/blob/master/Documentation/Registration%20Page.png)
 
+### register.component.html
+### register.component.ts
+
 ## Main Page
 
 ![Main Page](https://github.com/BillYerkes/Lab3/blob/master/Documentation/Main%20Page.png)
-
-## Nutritional Info and TTS
 
 ![Nutritional Info](https://github.com/BillYerkes/Lab3/blob/master/Documentation/Nutritional%20Info.png)
 
