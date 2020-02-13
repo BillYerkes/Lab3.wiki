@@ -42,7 +42,7 @@ This lab is divided into two parts. The first part involves the creation of logi
 
 # Steps
 ## App Files
-The following files in this section control the functionality of the application by routing and controlling all the component and interactions between each file.
+The following files in this section control the functionality of the application by routing and controlling all the component and interactions between each file. This component was adapted from [Angular 7 - User Registration and Login Example & Tutorial](https://jasonwatmore.com/post/2018/10/29/angular-7-user-registration-and-login-example-tutorial).
 
 ### Index.html
 This is the entry point HTML file. The app component is injected where the line <app> occurs. This is also the point where the required files from external sources are downloaded.
